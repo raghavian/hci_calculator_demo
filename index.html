@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCI GenAI CO2st Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+@media print {
+  button, nav, header, footer { display: none !important; }
+  #results, .results, .output {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body { font-size: 12pt; }
+}
+</style>
+
+</head>
+
+<body>
+    <div class="calculator-container">
+        <h1>HCI GenAI CO<sub>2</sub>st Calculator</h1>
+        
+        <div id="result">
+        <label> Your carbon footprint is approximately <br> 0.00000 kgCO2e</label>
+        </div>
+
+            <div id="dynamic-equivalents">
+            <div class="equivalent-item">
+                <i class="fas fa-car"></i> Equal to <b id="km-driven">0</b> km driven in a gasoline-powered car.
+            </div>
+            <div class="equivalent-item">
+                <i class="fas fa-plane"></i> Equal to <b id="minutes-airplane">0</b> minutes in a passenger airplane.
+            </div>
+            <div class="equivalent-item">
+                <i class="fas fa-tree"></i> Equal to <b id="tree-seedlings">0</b> tree seedlings growing for 10 years.
+            </div>
+        <div class="form-group">
+            <label for="use-case">Select Research Phase:</label>
+            <select id="use-case" required>
+                <option value="research-planning">Research & Planning</option>
+                <option value="prototyping-building">Prototyping & Building</option>                
+                <option value="evaluation-user-studies">Evaluation & User Studies</option>
+                <option value="data-collection-generation">Data Collection or Generation</option>
+                <option value="analysis-synthesis">Analysis & Synthesis</option>
+                <option value="dissemination">Dissemination & Communication</option>
+                <option value="training-fine-tuning">Model Training & Fine-tuning</option>                
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="specific-task">Select Type of Use:</label>
+            <select id="specific-task" required></select>
+        </div>
+
+        <div class="form-group">
+            <label for="specific-model">Select Type of Model:</label>
+            <select id="specific-model" required></select>
+        </div>
+        
+        <div id="dynamic-parameters"></div>
+
+
+        
+        <button id="add-job">Add Use Case</button>
+        <div id="jobs-list"></div>
+
+    <button id="print-via-airprint" onclick="window.print()">Print</button>
+
+    </div>
+    <script src="optionsHierarchy.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
